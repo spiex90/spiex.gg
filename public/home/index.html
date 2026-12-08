@@ -291,7 +291,7 @@ footer{position:relative;z-index:1;padding:40px var(--gut) 110px;font-size:12px;
   </section>
 
   <section class="sec close" aria-labelledby="h-close">
-    <a class="moon" id="moon" href="https://www.instagram.com/spiex90/" target="_blank" rel="noopener" aria-label="Instagram"><img src="/home/assets/clips/c3.jpg" alt=""></a>
+    <a class="moon" id="moon" href="https://www.instagram.com/spiex90/" target="_blank" rel="noopener" aria-label="Instagram"><img src="/home/assets/clips/c3.jpg?v=2026-12-08" alt=""></a>
     <img class="mini" src="/home/assets/badge.webp" alt="">
     <h2 class="split" id="h-close" data-t="closeH"></h2>
     <p class="kick" id="closeKick"></p>
@@ -305,6 +305,7 @@ footer{position:relative;z-index:1;padding:40px var(--gut) 110px;font-size:12px;
 
 <script>
 {
+const CV="2026-12-08"; /* clip version, set by the weekly refresh */
 const CLIPS=[
  {g:"Tomb Raider"},{g:"Rocket League"},{g:"Fortnite"},{g:"Rob Run"},{g:"The Evil Within 2"},{g:"R.E.P.O"}];
 const S={
@@ -410,11 +411,11 @@ function renderNights(s){
 
 /* ---- fan + strip ---- */
 function build(){
-  $("fan").innerHTML=CLIPS.map((c,i)=>`<a class="card k${i}" href="${IG}" target="_blank" rel="noopener" aria-label="${c.g} — Instagram"><img src="/home/assets/clips/c${i+1}.jpg" alt=""></a>`).join("");
-  $("strip").innerHTML=CLIPS.map((c,i)=>`<a class="shot" data-i="${i}" href="${IG}" target="_blank" rel="noopener"><div class="frame"><img src="/home/assets/clips/c${i+1}.jpg" alt=""><span class="cut"></span><span class="ig">Instagram ↗</span></div><h3>${c.g}</h3></a>`).join("");
+  $("fan").innerHTML=CLIPS.map((c,i)=>`<a class="card k${i}" href="${IG}" target="_blank" rel="noopener" aria-label="${c.g} — Instagram"><img src="/home/assets/clips/c${i+1}.jpg?v=${CV}" alt=""></a>`).join("");
+  $("strip").innerHTML=CLIPS.map((c,i)=>`<a class="shot" data-i="${i}" href="${IG}" target="_blank" rel="noopener"><div class="frame"><img src="/home/assets/clips/c${i+1}.jpg?v=${CV}" alt=""><span class="cut"></span><span class="ig">Instagram ↗</span></div><h3>${c.g}</h3></a>`).join("");
 }
 const vid=(src,poster)=>{const v=document.createElement("video");Object.assign(v,{muted:true,loop:true,playsInline:true,preload:"none",poster});v.setAttribute("muted","");v.setAttribute("playsinline","");v.src=src;v.setAttribute("aria-hidden","true");return v;};
-function ensureVid(box,i){let v=box.querySelector("video");if(!v){v=vid(`/home/assets/clips/c${i+1}.mp4`,`/home/assets/clips/c${i+1}.jpg`);box.prepend(v);}return v;}
+function ensureVid(box,i){let v=box.querySelector("video");if(!v){v=vid(`/home/assets/clips/c${i+1}.mp4?v=${CV}`,`/home/assets/clips/c${i+1}.jpg?v=${CV}`);box.prepend(v);}return v;}
 const saveData=navigator.connection&&navigator.connection.saveData;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const canPlay=!saveData&&!reduce;
@@ -448,7 +449,7 @@ let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("sho
 let nightIO;
 function observeNights(){nightIO&&nightIO.disconnect();nightIO=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.4});document.querySelectorAll(".night").forEach(n=>nightIO.observe(n));}
 const revealIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");
-  if(e.target.id==="moon"&&canPlay&&!e.target.querySelector("video")){const v=vid("/home/assets/hero-reel.mp4","/home/assets/clips/c3.jpg");v.style.cssText="position:absolute;inset:0";e.target.appendChild(v);v.play().catch(()=>{});}}}),{threshold:.25});
+  if(e.target.id==="moon"&&canPlay&&!e.target.querySelector("video")){const v=vid("/home/assets/hero-reel.mp4?v="+CV,"/home/assets/clips/c3.jpg?v="+CV);v.style.cssText="position:absolute;inset:0";e.target.appendChild(v);v.play().catch(()=>{});}}}),{threshold:.25});
 const barIO=new IntersectionObserver(([e])=>$("bar").classList.toggle("show",!e.isIntersecting),{threshold:0});
 
 /* ---- language ---- */
